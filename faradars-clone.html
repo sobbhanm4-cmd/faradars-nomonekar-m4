@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فرادرس - آموزش آنلاین</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #3b6cf4;
+      --blue-light: #eef2ff;
+      --blue-dark: #1e3eb8;
+      --teal: #00b0c8;
+      --yellow: #f5a623;
+      --green: #22c55e;
+      --red: #ef4444;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --white: #ffffff;
+      --font: 'Vazirmatn', sans-serif;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 40px rgba(59, 108, 244, 0.13);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--gray-50);
+      color: var(--gray-800);
+      direction: rtl;
+      min-height: 100vh;
+    }
+
+    /* ---- PROMO BANNER ---- */
+    .promo-banner {
+      background: linear-gradient(90deg, #7c3aed 0%, #3b6cf4 50%, #06b6d4 100%);
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .promo-banner .countdown {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      direction: ltr;
+    }
+
+    .promo-banner .badge {
+      background: var(--yellow);
+      color: #7c3aed;
+      font-weight: 800;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .promo-banner .badge-red {
+      background: #ef4444;
+      color: white;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 13px;
+    }
+
+    .promo-banner .x-btn {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      opacity: 0.7;
+      background: none;
+      border: none;
+      color: white;
+      line-height: 1;
+    }
+
+    .promo-wrapper {
+      position: relative;
+    }
+
+    /* ---- NAVBAR ---- */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .nav-cats {
+      font-size: 14px;
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.15s;
+      font-weight: 500;
+    }
+
+    .nav-cats:hover {
+      background: var(--gray-100);
+      color: var(--blue);
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 44px 10px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      outline: none;
+      direction: rtl;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--blue);
+      background: white;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--gray-400);
+    }
+
+    .search-bar .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-login {
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      background: white;
+      padding: 8px 20px;
+      border-radius: 9px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-login:hover {
+      background: var(--blue);
+      color: white;
+    }
+
+    .cart-btn {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--gray-600);
+      transition: all 0.15s;
+      background: white;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, #e8eeff 0%, #f0f9ff 40%, #e0f7f7 100%);
+      padding: 60px 48px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      overflow: hidden;
+      min-height: 420px;
+      position: relative;
+    }
+
+    .hero-text {
+      flex: 1;
+      padding-bottom: 60px;
+      max-width: 480px;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--gray-800);
+      margin-bottom: 8px;
+    }
+
+    .hero-text h1 span {
+      color: var(--blue);
+    }
+
+    .hero-text p {
+      font-size: 17px;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .hero-search {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 12px;
+      padding: 6px 6px 6px 16px;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      max-width: 440px;
+      border: 1.5px solid var(--gray-200);
+    }
+
+    .hero-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: var(--font);
+      font-size: 15px;
+      color: var(--gray-800);
+      direction: rtl;
+      background: transparent;
+    }
+
+    .hero-search input::placeholder {
+      color: var(--gray-400);
+    }
+
+    .hero-search .btn-search {
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 20px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .hero-search .btn-search:hover {
+      background: var(--blue-dark);
+    }
+
+    .hero-illustration {
+      width: 460px;
+      min-width: 320px;
+      position: relative;
+      align-self: flex-end;
+    }
+
+    .hero-blob {
+      width: 420px;
+      height: 340px;
+      background: white;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 60px rgba(59, 108, 244, 0.10);
+    }
+
+    .hero-person {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+    }
+
+    /* SVG person */
+    .floating-icon {
+      position: absolute;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-800);
+      white-space: nowrap;
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    .floating-icon:nth-child(2) {
+      animation-delay: 0.8s;
+    }
+
+    .floating-icon:nth-child(3) {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes floaty {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* ---- STATS BAR ---- */
+    .stats-bar {
+      background: white;
+      border-radius: var(--radius);
+      margin: -28px 48px 0;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: stretch;
+      divide: 1px;
+    }
+
+    .stat-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 22px 16px;
+      border-right: 1px solid var(--gray-100);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .stat-icon.teal {
+      background: #e0f9f9;
+      color: var(--teal);
+    }
+
+    .stat-icon.yellow {
+      background: #fff7e6;
+      color: var(--yellow);
+    }
+
+    .stat-icon.green {
+      background: #f0fdf4;
+      color: var(--green);
+    }
+
+    .stat-text .num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gray-800);
+    }
+
+    .stat-text .label {
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+
+    /* ---- SECTIONS ---- */
+    .section {
+      padding: 56px 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gray-800);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 24px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .see-all {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s;
+    }
+
+    .see-all:hover {
+      opacity: 0.7;
+    }
+
+    /* ---- CATEGORY CHIPS ---- */
+    .cats-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .cat-chip:hover,
+    .cat-chip.active {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .cat-chip .emoji {
+      font-size: 18px;
+    }
+
+    /* ---- COURSE CARDS ---- */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: 1px solid var(--gray-100);
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .course-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-thumb .play-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-body {
+      padding: 16px;
+    }
+
+    .course-body .instructor {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-body h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+      line-height: 1.5;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .course-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-top: 1px solid var(--gray-100);
+      background: var(--gray-50);
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .price.free {
+      color: var(--green);
+    }
+
+    .price-old {
+      font-size: 12px;
+      color: var(--gray-400);
+      text-decoration: line-through;
+    }
+
+    .stars {
+      font-size: 12px;
+      color: #f59e0b;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .discount-badge {
+      background: #fee2e2;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    /* ---- INSTRUCTOR CARDS ---- */
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .instructor-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--gray-100);
+    }
+
+    .instructor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .instructor-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 4px;
+    }
+
+    .instructor-card p {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    .instructor-courses {
+      font-size: 11px;
+      color: var(--blue);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* ---- BANNER ---- */
+    .promo-card {
+      background: linear-gradient(135deg, #3b6cf4 0%, #06b6d4 100%);
+      border-radius: 16px;
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 48px 48px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-card::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .promo-card::after {
+      content: '';
+      position: absolute;
+      left: 80px;
+      bottom: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .promo-card h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .promo-card p {
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--blue);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .btn-white:hover {
+      opacity: 0.9;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--gray-800);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 40px 48px 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .logo {
+      color: white;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-col h5 {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.15s;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      font-size: 12px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+
+      /* Promo banner */
+      .promo-banner {
+        font-size: 11px;
+        gap: 8px;
+        padding: 8px 36px 8px 12px;
+        justify-content: flex-start;
+      }
+
+      .promo-banner .badge {
+        font-size: 11px;
+        padding: 3px 8px;
+      }
+
+      .promo-banner .countdown {
+        font-size: 13px;
+        padding: 3px 8px;
+      }
+
+      /* Navbar */
+      nav {
+        padding: 0 14px;
+        height: 56px;
+        gap: 10px;
+      }
+
+      .nav-cats {
+        display: none;
+      }
+
+      .search-bar {
+        max-width: unset;
+        flex: 1;
+      }
+
+      .search-bar input {
+        font-size: 13px;
+        padding: 9px 38px 9px 10px;
+      }
+
+      .btn-login {
+        padding: 7px 12px;
+        font-size: 13px;
+      }
+
+      .cart-btn {
+        display: none;
+      }
+
+      /* Hero */
+      .hero {
+        flex-direction: column-reverse;
+        align-items: center;
+        padding: 28px 20px 0;
+        min-height: unset;
+        gap: 0;
+      }
+
+      .hero-text {
+        padding-bottom: 32px;
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 22px;
+      }
+
+      .hero-text p {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .hero-search {
+        max-width: 100%;
+        padding: 5px 5px 5px 10px;
+      }
+
+      .hero-search .btn-search {
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+
+      .hero-illustration {
+        width: 100%;
+        min-width: unset;
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero-blob {
+        width: 280px;
+        height: 220px;
+      }
+
+      .hero-person {
+        width: 120px;
+      }
+
+      .floating-icon {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      .floating-icon:nth-child(2) {
+        left: -10px;
+        top: 20px;
+      }
+
+      .floating-icon:nth-child(3) {
+        right: -10px;
+        bottom: 50px;
+      }
+
+      /* Stats bar */
+      .stats-bar {
+        margin: -20px 14px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 12px;
+      }
+
+      .stat-item {
+        padding: 14px 10px;
+        border-right: 1px solid var(--gray-100);
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat-item:nth-child(3) {
+        border-bottom: none;
+      }
+
+      .stat-item:nth-child(4) {
+        border-right: none;
+        border-bottom: none;
+      }
+
+      .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        border-radius: 9px;
+      }
+
+      .stat-text .num {
+        font-size: 16px;
+      }
+
+      .stat-text .label {
+        font-size: 11px;
+      }
+
+      /* Sections */
+      .section {
+        padding: 32px 16px;
+      }
+
+      .section-title {
+        font-size: 17px;
+      }
+
+      .see-all {
+        font-size: 13px;
+      }
+
+      /* Category chips */
+      .cats-grid {
+        gap: 8px;
+      }
+
+      .cat-chip {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+
+      /* Courses grid */
+      .courses-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .course-body h3 {
+        font-size: 13px;
+      }
+
+      .course-body .instructor {
+        font-size: 11px;
+      }
+
+      .price {
+        font-size: 13px;
+      }
+
+      .price-old {
+        font-size: 11px;
+      }
+
+      /* Promo card */
+      .promo-card {
+        margin: 0 16px 32px;
+        padding: 24px 20px;
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+        border-radius: 14px;
+      }
+
+      .promo-card h2 {
+        font-size: 18px;
+      }
+
+      .promo-card p {
+        font-size: 13px;
+      }
+
+      .btn-white {
+        width: 100%;
+        padding: 12px;
+      }
+
+      /* Instructors grid */
+      .instructors-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .instructor-card {
+        padding: 14px 8px;
+      }
+
+      .avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+      }
+
+      .instructor-card h4 {
+        font-size: 12px;
+      }
+
+      .instructor-card p {
+        font-size: 11px;
+      }
+
+      .instructor-courses {
+        font-size: 10px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 28px 16px 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .footer-col h5 {
+        font-size: 13px;
+      }
+
+      .footer-col a {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .instructors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-blob {
+        width: 240px;
+        height: 190px;
+      }
+
+      .hero-person {
+        width: 100px;
+      }
+
+      .hero-text h1 {
+        font-size: 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---- CHAT BUTTON ---- */
+    .chat-fab {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 52px;
+      height: 52px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 20px rgba(59, 108, 244, 0.35);
+      cursor: pointer;
+      z-index: 200;
+      transition: transform 0.15s;
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-wrapper">
+    <div class="promo-banner">
+      <span class="badge">بزرگ‌ترین تخفیف تاریخ فرادرس</span>
+      <span>۴۰۰+۲۰۰ آموزش</span>
+      <span class="badge-red" style="background:#facc15;color:#7c3aed">+۸۵٪ تخفیف</span>
+      <span>برای سایر آموزش‌ها</span>
+      <span style="background:rgba(255,255,255,0.15);border-radius:8px;padding:4px 12px;">هر هزار تومان — ۹۸
+        آموزش</span>
+      <span>زمان باقی‌مانده:</span>
+      <span class="countdown" id="countdown">۰۰ : ۱۴ : ۲۵ : ۳۴</span>
+      <button class="x-btn" onclick="this.closest('.promo-wrapper').style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-right">
+      <div class="logo">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="10" fill="#3b6cf4" />
+          <path d="M10 25 L18 11 L26 25" stroke="white" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M13 20 L23 20" stroke="white" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        فرادرس
+      </div>
+      <div class="nav-cats">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        دسته‌بندی‌ها
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="جستجوی آموزش ...">
+      <span class="search-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </span>
+    </div>
+    <div class="nav-left">
+      <button class="btn-login">ورود / عضویت</button>
+      <div class="cart-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>با هزاران <span>آموزش</span> کاربردی فرادرس،</h1>
+      <p>همین امروز شروع کن،<br>یاد بگیر و آینده رو بساز.</p>
+      <div class="hero-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" placeholder="به دنبال یادگیری چی هستی؟">
+        <button class="btn-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          جستجو
+        </button>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="hero-blob">
+        <!-- Floating icons -->
+        <div class="floating-icon" style="top:20px;right:20px;">
+          <span style="color:#3b6cf4;font-size:20px">💻</span> برنامه‌نویسی
+        </div>
+        <div class="floating-icon" style="top:30px;left:10px;animation-delay:1s;">
+          <span style="color:#f5a623;font-size:20px">📐</span> ریاضی
+        </div>
+        <div class="floating-icon" style="bottom:80px;right:10px;animation-delay:0.5s;">
+          <span style="color:#22c55e;font-size:20px">💰</span> مالی
+        </div>
+        <!-- Person SVG -->
+        <svg class="hero-person" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- desk/laptop -->
+          <rect x="20" y="130" width="140" height="8" rx="4" fill="#cbd5e1" />
+          <rect x="40" y="90" width="100" height="60" rx="8" fill="#1e293b" />
+          <rect x="44" y="94" width="92" height="52" rx="5" fill="#3b82f6" opacity="0.8" />
+          <rect x="50" y="100" width="80" height="8" rx="2" fill="rgba(255,255,255,0.3)" />
+          <rect x="50" y="113" width="50" height="5" rx="2" fill="rgba(255,255,255,0.2)" />
+          <rect x="50" y="122" width="65" height="5" rx="2" fill="rgba(255,255,255,0.2)" />
+          <!-- legs -->
+          <rect x="70" y="138" width="8" height="50" rx="4" fill="#3b6cf4" />
+          <rect x="102" y="138" width="8" height="50" rx="4" fill="#3b6cf4" />
+          <!-- torso -->
+          <rect x="62" y="85" width="56" height="58" rx="14" fill="#3b6cf4" />
+          <!-- head -->
+          <circle cx="90" cy="65" r="24" fill="#fcd9b6" />
+          <!-- hair -->
+          <path d="M67 55 Q68 38 90 38 Q112 38 113 55 Q108 48 90 48 Q72 48 67 55Z" fill="#1e293b" />
+          <!-- arms -->
+          <path d="M62 100 Q30 110 28 125" stroke="#fcd9b6" stroke-width="10" stroke-linecap="round" />
+          <path d="M118 100 Q150 110 152 125" stroke="#fcd9b6" stroke-width="10" stroke-linecap="round" />
+          <!-- face -->
+          <circle cx="82" cy="66" r="2.5" fill="#7c5b3c" />
+          <circle cx="98" cy="66" r="2.5" fill="#7c5b3c" />
+          <path d="M83 76 Q90 81 97 76" stroke="#7c5b3c" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-icon blue">🎓</div>
+      <div class="stat-text">
+        <div class="num">+۵,۰۰۰,۰۰۰</div>
+        <div class="label">دانشجو</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon teal">📚</div>
+      <div class="stat-text">
+        <div class="num">+۱۸,۰۰۰</div>
+        <div class="label">عنوان آموزشی</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon yellow">👨‍🏫</div>
+      <div class="stat-text">
+        <div class="num">+۳,۱۰۰</div>
+        <div class="label">مدرس</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon green">🏷️</div>
+      <div class="stat-text">
+        <div class="num">۳۰۰</div>
+        <div class="label">حوزه تخصصی</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY SECTION -->
+  <div class="section" style="padding-bottom:24px;">
+    <div class="section-header">
+      <div class="section-title">دسته‌بندی‌های محبوب</div>
+      <div class="see-all">همه دسته‌بندی‌ها ←</div>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-chip active"><span class="emoji">💻</span> برنامه‌نویسی</div>
+      <div class="cat-chip"><span class="emoji">🎨</span> طراحی</div>
+      <div class="cat-chip"><span class="emoji">📊</span> علوم داده</div>
+      <div class="cat-chip"><span class="emoji">🔧</span> مهندسی</div>
+      <div class="cat-chip"><span class="emoji">📐</span> ریاضی</div>
+      <div class="cat-chip"><span class="emoji">🤖</span> هوش مصنوعی</div>
+      <div class="cat-chip"><span class="emoji">💰</span> مدیریت مالی</div>
+      <div class="cat-chip"><span class="emoji">📱</span> موبایل</div>
+      <div class="cat-chip"><span class="emoji">🌐</span> شبکه</div>
+      <div class="cat-chip"><span class="emoji">⚡</span> برق و الکترونیک</div>
+    </div>
+  </div>
+
+  <!-- POPULAR COURSES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">آموزش‌های پرطرفدار</div>
+      <div class="see-all">مشاهده همه ←</div>
+    </div>
+    <div class="courses-grid">
+
+      <div class="course-card">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">🐍
+          <div class="play-btn">▶ ۴۸ ساعت</div>
+        </div>
+        <div class="course-body">
+          <div class="instructor">👨‍💻 دکتر محمد علیزاده</div>
+          <h3>آموزش جامع پایتون از صفر تا پیشرفته</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stars">★★★★★</span>
+            <span style="font-size:12px;color:var(--gray-400)">۴.۹ (۱۲,۴۰۰)</span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div>
+            <div class="price">۱۸۰,۰۰۰ تومان</div>
+            <div class="price-old">۶۰۰,۰۰۰ تومان</div>
+          </div>
+          <span class="discount-badge">۷۰٪</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">⚛️
+          <div class="play-btn">▶ ۳۵ ساعت</div>
+        </div>
+        <div class="course-body">
+          <div class="instructor">👩‍💻 مهندس زهرا کریمی</div>
+          <h3>آموزش React.js و Next.js – پروژه‌محور</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stars">★★★★★</span>
+            <span style="font-size:12px;color:var(--gray-400)">۴.۸ (۸,۲۰۰)</span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div>
+            <div class="price">۲۲۰,۰۰۰ تومان</div>
+            <div class="price-old">۸۰۰,۰۰۰ تومان</div>
+          </div>
+          <span class="discount-badge">۷۲٪</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);">🧠
+          <div class="play-btn">▶ ۲۸ ساعت</div>
+        </div>
+        <div class="course-body">
+          <div class="instructor">👨‍🔬 دکتر امیر رضایی</div>
+          <h3>یادگیری ماشین با Python و scikit-learn</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stars">★★★★★</span>
+            <span style="font-size:12px;color:var(--gray-400)">۴.۹ (۶,۵۰۰)</span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div>
+            <div class="price">۱۵۰,۰۰۰ تومان</div>
+            <div class="price-old">۴۵۰,۰۰۰ تومان</div>
+          </div>
+          <span class="discount-badge">۶۷٪</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">📊
+          <div class="play-btn">▶ ۲۰ ساعت</div>
+        </div>
+        <div class="course-body">
+          <div class="instructor">👩‍🏫 مهندس سارا موسوی</div>
+          <h3>آموزش Power BI و تحلیل داده حرفه‌ای</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stars">★★★★☆</span>
+            <span style="font-size:12px;color:var(--gray-400)">۴.۷ (۴,۸۰۰)</span>
+          </div>
+        </div>
+        <div class="course-footer">
+          <div>
+            <div class="price free">رایگان</div>
+          </div>
+          <span
+            style="background:#dcfce7;color:#16a34a;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;">رایگان</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROMO BANNER CARD -->
+  <div class="promo-card">
+    <div>
+      <h2>🎓 عضویت ویژه فرادرس</h2>
+      <p>دسترسی نامحدود به تمام آموزش‌ها با یک اشتراک مقرون‌به‌صرفه</p>
+    </div>
+    <button class="btn-white">همین حالا عضو شو</button>
+  </div>
+
+  <!-- TOP INSTRUCTORS -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-header">
+      <div class="section-title">مدرسان برتر</div>
+      <div class="see-all">مشاهده همه ←</div>
+    </div>
+    <div class="instructors-grid">
+      <div class="instructor-card">
+        <div class="avatar" style="background:linear-gradient(135deg,#3b6cf4,#06b6d4)">م</div>
+        <h4>دکتر محمد علیزاده</h4>
+        <p>برنامه‌نویسی پایتون</p>
+        <div class="instructor-courses">۲۴ دوره آموزشی</div>
+      </div>
+      <div class="instructor-card">
+        <div class="avatar" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">ز</div>
+        <h4>مهندس زهرا کریمی</h4>
+        <p>فرانت‌اند و React</p>
+        <div class="instructor-courses">۱۸ دوره آموزشی</div>
+      </div>
+      <div class="instructor-card">
+        <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">ا</div>
+        <h4>دکتر امیر رضایی</h4>
+        <p>هوش مصنوعی و ML</p>
+        <div class="instructor-courses">۳۱ دوره آموزشی</div>
+      </div>
+      <div class="instructor-card">
+        <div class="avatar" style="background:linear-gradient(135deg,#22c55e,#06b6d4)">س</div>
+        <h4>مهندس سارا موسوی</h4>
+        <p>تحلیل داده و BI</p>
+        <div class="instructor-courses">۱۵ دوره آموزشی</div>
+      </div>
+      <div class="instructor-card">
+        <div class="avatar" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">ح</div>
+        <h4>استاد حسین نجفی</h4>
+        <p>ریاضی و آمار</p>
+        <div class="instructor-courses">۴۲ دوره آموزشی</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg viewBox="0 0 36 36" fill="none" width="28" height="28">
+            <rect width="36" height="36" rx="10" fill="#3b6cf4" />
+            <path d="M10 25 L18 11 L26 25" stroke="white" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M13 20 L23 20" stroke="white" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          فرادرس
+        </div>
+        <p>فرادرس بزرگ‌ترین پلتفرم آموزش آنلاین فارسی‌زبان با بیش از ۵ میلیون دانشجو و ۱۸ هزار دوره آموزشی است.</p>
+      </div>
+      <div class="footer-col">
+        <h5>فرادرس (ساخته شده توسط سبحان جمالی)</h5>
+        <a href="#">درباره ما</a>
+        <a href="#">تماس با ما</a>
+        <a href="#">مدرسان</a>
+        <a href="#">وبلاگ</a>
+      </div>
+      <div class="footer-col">
+        <h5>آموزش</h5>
+        <a href="#">همه دوره‌ها</a>
+        <a href="#">رایگان</a>
+        <a href="#">جدیدترین</a>
+        <a href="#">پرطرفدار</a>
+      </div>
+      <div class="footer-col">
+        <h5>پشتیبانی</h5>
+        <a href="#">راهنما</a>
+        <a href="#">سوالات متداول</a>
+        <a href="#">قوانین</a>
+        <a href="#">حریم خصوصی</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © ۱۴۰4 فرادرس — تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <!-- CHAT FAB -->
+  <div class="chat-fab">💬</div>
+
+  <script>
+    // Countdown timer
+    function updateCountdown() {
+      const el = document.getElementById('countdown');
+      if (!el) return;
+      let [d, h, m, s] = el.textContent.split(':').map(x => parseInt(x.trim().replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c))));
+
+      // Convert Persian to Arabic numerals
+      const toArabic = str => str.replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+      const toPersian = n => String(n).replace(/[0-9]/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]);
+      const pad = n => toPersian(String(n).padStart(2, '0'));
+
+      let secs = 34 * 86400 + 14 * 3600 + 25 * 60 + 34;
+
+      setInterval(() => {
+        if (secs <= 0) return;
+        secs--;
+        const dd = Math.floor(secs / 86400);
+        const hh = Math.floor((secs % 86400) / 3600);
+        const mm = Math.floor((secs % 3600) / 60);
+        const ss = secs % 60;
+        el.textContent = `${pad(dd)} : ${pad(hh)} : ${pad(mm)} : ${pad(ss)}`;
+      }, 1000);
+    }
+    updateCountdown();
+
+    // Category chip active
+    document.querySelectorAll('.cat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
